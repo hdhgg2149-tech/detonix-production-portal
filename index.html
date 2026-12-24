@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10120f">
+    <meta name="description" content="Detonix production-hours and payroll portal">
+    <title>Detonix | Team Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <svg class="watermark" viewBox="0 0 1120 200" aria-hidden="true" focusable="false">
+      <text x="20" y="160" textLength="1080" lengthAdjust="spacingAndGlyphs">DETONIX</text>
+    </svg>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Detonix home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>detonix<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-dot"></span>
+        <span class="topbar-label">TEAM WORKSPACE</span>
+        <span class="topbar-divider"></span>
+        <span class="topbar-date" id="today-label">TODAY</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE TEAM PORTAL</div>
+          <h1>Make every<br>hour <span>count.</span></h1>
+          <p class="hero-description">Log production time, keep track of your earnings, and share work with your team — all in one place.</p>
+          <div class="hero-meta">
+            <div class="meta-icon">↗</div>
+            <div><strong>Private by account</strong><small>Team members see only their own records</small></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Abstract animated 3D orbital illustration">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+          <div class="art-core"><span>D</span><i></i></div>
+          <div class="art-label art-label-top">DETONIX / FIELD NOTES</div>
+          <div class="art-label art-label-bottom">TIME · CRAFT · OUTPUT</div>
+          <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
+        </div>
+      </section>
+
+      <section class="auth-layout" id="auth-screen">
+        <div class="panel auth-panel">
+          <div class="panel-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> TEAM ACCESS</div><h2>Employee sign in</h2></div>
+            <span class="step-badge">PRIVATE <span>/ ID</span></span>
+          </div>
+          <p class="form-intro">Sign in with your approved employee ID, contact email, or mobile number and your password.</p>
+          <form id="auth-form">
+            <label class="field"><span class="field-label">EMPLOYEE ID, EMAIL, OR MOBILE <b>*</b></span><input id="auth-id" autocomplete="username" maxlength="254" placeholder="DX-ID, email, or +91 mobile" required></label>
+            <label class="field"><span class="field-label">PASSWORD <b>*</b></span><input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="Your generated password" required></label>
+            <button class="submit-button" id="auth-submit" type="submit"><span>Sign in</span><span class="button-arrow">↗</span></button>
+          </form>
+          <div class="auth-footer"><span>Need an account?</span><button class="text-button" id="request-access-toggle" type="button">Request access</button></div>
+          <div class="form-status" id="auth-status" role="status" aria-live="polite"></div>
+          <div class="privacy-note"><span class="secure-mark">✳</span> Access requires admin approval. Ask your manager to issue or reset your employee credentials.</div>
+        </div>
+        <aside class="auth-aside panel">
+          <div class="info-icon">↳</div><div class="eyebrow">YOUR ACCOUNT, YOUR RECORDS</div>
+          <h3>Built for a team.<br>Private to you.</h3>
+          <p>Detonix creates a unique employee ID and one-time password for each person. Your reports and earnings are private to your account. Only administrators can create accounts or change payroll adjustments.</p>
+          <div class="access-chip"><span>ACCESS ISSUED BY</span><strong>DETONIX<small> ADMIN</small></strong></div>
+          <p class="fine-print">Keep your generated password private. If you lose it, ask an administrator to issue a replacement.</p>
+        </aside>
+      </section>
+
+      <section id="request-access-screen" class="panel enroll-panel" hidden>
+        <div class="eyebrow"><span class="eyebrow-line"></span> EMPLOYEE ACCESS REQUEST</div>
+        <h2>Request an account</h2>
+        <p class="form-intro">An administrator must approve your request before an employee ID is issued. Do not enter a password here.</p>
+        <form id="request-access-form">
+          <label class="field"><span class="field-label">FULL NAME <b>*</b></span><input name="name" maxlength="100" required placeholder="Your full name"></label>
+          <label class="field"><span class="field-label">CONTACT EMAIL <b>*</b></span><input name="email" type="email" maxlength="254" required placeholder="you@example.com"></label>
+          <label class="field"><span class="field-label">MOBILE NUMBER <b>*</b></span><input name="phone" type="tel" maxlength="30" required placeholder="+91..."></label>
+          <button class="submit-button" type="submit"><span>Send for approval</span><span class="button-arrow">↗</span></button>
+        </form>
+        <div class="form-status" id="request-status" role="status" aria-live="polite"></div>
+        <button class="text-button" id="request-back" type="button">Back to sign in</button>
+      </section>
+
+      <section class="workspace" id="workspace" hidden>
+        <div class="workspace-bar">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> SIGNED IN AS</div><strong id="account-label"></strong><span id="account-id" class="account-mobile"></span></div>
+          <button class="text-button" id="sign-out" type="button">Sign out ↗</button>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-card panel"><span>YOUR PRODUCTION</span><strong id="summary-production">0.00 <small>hrs</small></strong></div>
+          <div class="summary-card panel"><span>NON-PAYABLE TIME</span><strong id="summary-deducted">0.00 <small>hrs</small></strong></div>
+          <div class="summary-card pay-summary"><span>RECORDED GROSS PAY</span><strong id="summary-pay">₹0.00</strong><small>Latest 500 reports · before applicable deductions</small></div>
+        </div>
+        <div class="content-grid dashboard-grid">
+          <div class="form-panel panel">
+            <div class="panel-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DAILY ENTRY</div><h2>Production report</h2></div><span class="step-badge">NEW <span>/ REPORT</span></span></div>
+            <p class="form-intro">Your entry is private to your employee ID. Admins can update non-payable hours.</p>
+            <form id="production-form">
+              <div class="field-grid">
+                <label class="field"><span class="field-label">WORK DATE <b>*</b></span><input name="workDate" type="date" required></label>
+                <fieldset class="field time-field"><legend class="field-label">PRODUCTION TIME <b>*</b></legend><div class="time-inputs"><label><input name="hours" type="number" min="0" max="24" step="1" placeholder="00" required aria-label="Hours"><span>HOURS</span></label><span class="time-colon">:</span><label><input name="minutes" type="number" min="0" max="59" step="1" placeholder="00" required aria-label="Minutes"><span>MINUTES</span></label></div></fieldset>
+                <label class="field field-wide"><span class="field-label">GOOGLE DRIVE FILE / FOLDER LINK <b>*</b></span><input name="driveLink" type="url" inputmode="url" placeholder="https://drive.google.com/..." required maxlength="2000"><span class="field-help">Your Drive link keeps its existing Google sharing permissions.</span></label>
+                <label class="field field-wide"><span class="field-label">WORK SUMMARY <span class="optional">OPTIONAL</span></span><textarea name="notes" rows="3" maxlength="1000" placeholder="A short summary of today's production..."></textarea></label>
+              </div>
+              <div class="form-footer"><p><span class="secure-mark">✳</span> Private report · visible only to you and authorized admins</p><button class="submit-button" type="submit"><span>Submit report</span><span class="button-arrow">↗</span></button></div>
+              <div class="form-status" id="report-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+          <aside class="side-column">
+            <div class="hours-card panel"><div class="card-topline"><span>PAYROLL RULE</span><span class="card-star">✳</span></div><div class="pay-rule"><strong>LOG</strong><span>YOUR WORK HOURS</span></div><div class="progress-track"><span></span></div><p class="pay-equation">Production time − deducted time − suspended time − banned time = payable time</p></div>
+            <div class="info-card panel"><div class="info-icon">↳</div><div class="eyebrow">YOUR LATEST REPORTS</div><p class="side-copy">Only your own submissions and payroll totals are shown here.</p><div class="private-badge"><span class="live-dot"></span> ACCOUNT-PRIVATE VIEW</div></div>
+          </aside>
+        </div>
+        <div class="records-panel panel"><div class="records-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE TO YOUR ACCOUNT</div><h2 id="records-title">My reports</h2></div><button class="text-button" id="refresh-records" type="button">Refresh ↻</button></div><div id="my-records" class="records-list"></div></div>
+        <section id="admin-employees-panel" class="records-panel panel" hidden>
+          <div class="records-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ADMIN ONLY</div><h2>Employee access</h2></div><button class="text-button" id="sync-pending" type="button">Retry Sheet sync ↻</button></div>
+          <p class="form-intro">Approve a request below to generate the account. Resetting access generates a new password and revokes existing sessions.</p>
+          <div id="new-credentials" class="credentials-result" hidden role="status" aria-live="polite"></div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>EMPLOYEE</th><th>EMPLOYEE ID</th><th>CONTACT</th><th></th></tr></thead><tbody id="admin-employees"></tbody></table></div>
+        </section>
+        <section id="admin-requests-panel" class="records-panel panel" hidden>
+          <div class="records-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ADMIN APPROVAL</div><h2>Access requests</h2></div></div>
+          <p class="form-intro">Approve only requests you recognize. Generated passwords are shown once and are never written to the Sheet.</p>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>REQUESTED PERSON</th><th>CONTACT EMAIL</th><th>MOBILE</th><th>REQUESTED</th><th></th></tr></thead><tbody id="admin-requests"></tbody></table></div>
+        </section>
+        <section id="admin-panel" class="records-panel panel" hidden>
+          <div class="records-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ADMIN ONLY</div><h2>Payroll adjustments</h2></div></div>
+          <p class="form-intro">Set deducted, suspended, and banned hours separately. Salary calculations are written to the private Sheet.</p>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>EMPLOYEE / DATE</th><th>PRODUCTION</th><th>DEDUCTED HRS</th><th>SUSPENDED HRS</th><th>BANNED HRS</th><th>PAYABLE</th><th>SALARY</th><th>PAYROLL NOTE</th><th></th></tr></thead><tbody id="admin-records"></tbody></table></div>
+        </section>
+      </section>
+    </main>
+    <footer><span>© DETONIX</span><span>PRIVATE TEAM WORKSPACE</span><span>MADE TO MOVE.</span></footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
